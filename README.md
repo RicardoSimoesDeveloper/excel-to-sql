@@ -1,59 +1,99 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+## 📦 Pré-requisitos
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Antes de começar, certifique-se de ter instalado em seu ambiente:
 
-## About Laravel
+- PHP >= 8.1  
+- Composer  
+- Node.js >= 18  
+- NPM ou Yarn  
+- Banco de dados MySQL ou PostgreSQL  
+- Git  
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## ⚡ Instalação
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+1. Clone o repositório:
 
-## Learning Laravel
+```bash
+git clone https://github.com/seu-usuario/excel-to-sql.git
+cd excel-to-sql
+Instale dependências do backend:
+composer install
+Crie o arquivo .env baseado no .env.example e configure seu banco de dados:
+cp .env.example .env
+php artisan key:generate
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+Exemplo de configuração do .env:
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=excel_to_sql
+DB_USERNAME=root
+DB_PASSWORD=
+Execute as migrations (caso existam tabelas para logs ou histórico):
+php artisan migrate
+Instale dependências do frontend:
+npm install
+Compile os assets:
+npm run dev
+🚀 Executando o projeto
 
-## Laravel Sponsors
+Inicie o servidor Laravel:
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+php artisan serve
 
-### Premium Partners
+Abra o navegador em:
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+http://127.0.0.1:8000
 
-## Contributing
+Você verá a interface do Excel → SQL Generator, onde poderá importar planilhas e gerar scripts SQL.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+📝 Como usar
+Clique em Selecionar arquivo e carregue seu arquivo Excel (.xlsx).
+Configure a tabela de destino e os campos correspondentes (caso necessário).
+Clique em Gerar SQL.
+O script SQL será exibido e poderá ser copiado para seu banco de dados.
 
-## Code of Conduct
+O sistema suporta:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Importação de múltiplas linhas do Excel.
+Geração de comandos INSERT INTO automaticamente.
+💡 Exemplo de uso
 
-## Security Vulnerabilities
+Arquivo Excel (produtos.xlsx):
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+id	nome	preco
+1	Caneta	2.50
+2	Lápis	1.75
 
-## License
+Script SQL gerado:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+INSERT INTO produtos (id, nome, preco) VALUES (1, 'Caneta', 2.50);
+INSERT INTO produtos (id, nome, preco) VALUES (2, 'Lápis', 1.75);
+⚙️ Estrutura do projeto
+excel-to-sql/
+├─ app/
+├─ resources/
+│  ├─ js/
+│  │  └─ Pages/Home.vue   # Interface principal
+├─ routes/
+├─ database/
+├─ public/
+├─ composer.json
+├─ package.json
+└─ README.md
+📚 Dependências importantes
+Laravel Excel
+ → leitura e manipulação de arquivos Excel
+Vue.js
+ → interface reativa
+TailwindCSS
+ → estilização rápida
+🛠️ Contribuindo
+Faça um fork do projeto.
+Crie uma branch para sua feature (git checkout -b feature/nova-feature).
+Faça commit das suas alterações (git commit -m 'Adiciona nova feature').
+Faça push para sua branch (git push origin feature/nova-feature).
+Abra um Pull Request.
