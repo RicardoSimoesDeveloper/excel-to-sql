@@ -14,9 +14,10 @@ class ExcelSqlController extends Controller
             'file' => 'required|file|mimes:xlsx,xls,csv',
             'table' => 'required|string',
             'scriptType' => 'sometimes|string|in:INSERT,UPDATE,DELETE',
-            'columns' => 'sometimes|string', // JSON
-            'where' => 'sometimes|string',   // JSON
-            'sheet' => 'sometimes|integer'
+            'columns' => 'sometimes|string', // JSON array de colunas selecionadas
+            'where' => 'sometimes|string',   // JSON array de condições
+            'sheet' => 'sometimes|integer',
+            'rows' => 'sometimes|string'     // JSON array de linhas selecionadas
         ]);
 
         $table = $request->input('table');
@@ -49,11 +50,11 @@ class ExcelSqlController extends Controller
             return response()->json(['error' => 'Arquivo vazio'], 400);
         }
 
-        // Detecta colunas
+        // Colunas e linhas
         $columns = $data[0];
-        $values = array_slice($data, 1);
+        $allValues = array_slice($data, 1);
 
-        // Se o usuário selecionou colunas, filtra
+        // Filtra colunas selecionadas
         if (!empty($selectedColumns)) {
             $columnsIndexes = array_map(fn($c) => array_search($c, $columns), $selectedColumns);
         } else {
@@ -61,13 +62,20 @@ class ExcelSqlController extends Controller
             $selectedColumns = $columns;
         }
 
+        // Filtra linhas selecionadas
+        if ($request->input('rows')) {
+            $rowsSelected = json_decode($request->input('rows'));
+        } else {
+            $rowsSelected = $allValues;
+        }
+
         $sql = '';
 
-        foreach ($values as $row) {
-            // Pega apenas colunas selecionadas
+        foreach ($rowsSelected as $row) {
+            // Cria array associativo colunas -> valores
             $rowData = [];
-            foreach ($columnsIndexes as $idx) {
-                $rowData[$columns[$idx]] = $row[$idx] ?? null;
+            foreach ($columnsIndexes as $i => $colIdx) {
+                $rowData[$selectedColumns[$i]] = $row[$i] ?? null;
             }
 
             switch ($scriptType) {
@@ -93,14 +101,13 @@ class ExcelSqlController extends Controller
             }
         }
 
-        // Retorna arquivo SQL para download
         return response()->streamDownload(function() use ($sql) {
             echo $sql;
         }, 'export.sql');
     }
 
     /**
-     * Monta string WHERE baseada nas condições e dados da linha
+     * Constrói a string WHERE a partir das condições e linha
      */
     private function buildWhere(array $conditions, array $rowData): string
     {
